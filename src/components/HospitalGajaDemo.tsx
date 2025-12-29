@@ -342,7 +342,7 @@ const HospitalGajaDemo = () => {
                                 : 'text-white/90 hover:bg-white/20'
                             }`}
                           >
-                            {flag} <span className="hidden sm:inline">{languageNames[code]}</span>
+                            {flag} <span className="hidden sm:inline">{languageNames[code as Language]}</span>
                           </button>
                         ))}
                       </div>
@@ -584,7 +584,7 @@ const HospitalGajaDemo = () => {
 
       {/* Backend Panel */}
       {submittedPayload && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => setSubmittedPayload(false)}>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onClick={() => setSubmittedPayload(null)}>
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
                 <div className="bg-slate-800 text-white px-4 py-3 rounded-t-2xl flex justify-between items-center">
                     <div>

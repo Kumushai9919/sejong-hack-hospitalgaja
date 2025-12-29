@@ -6,8 +6,10 @@ const openai = new OpenAI({
 });
 
 export async function POST(request: NextRequest) {
+  let text = '';
   try {
-    const { text } = await request.json();
+    const body = await request.json();
+    text = body.text || '';
 
     if (!text || text.trim() === '') {
       return NextResponse.json({ translation: text });
